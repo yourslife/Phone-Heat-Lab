@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Heat Lab — 3D Thermal Experiment</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--line:#273449;--muted:#91a0b7;--text:#eef4ff;--hot:#ff633d;--glow:rgba(255,76,35,.0)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a2b43 0%,#0b1220 48%,#070a11 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1240px;margin:auto;padding:26px 28px 14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#ff7c48,#d92d20);display:grid;place-items:center;box-shadow:0 8px 28px #ff603533;font-size:21px}
+h1{font-size:20px;letter-spacing:-.5px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:2px}.tag{border:1px solid #30415b;border-radius:99px;padding:7px 12px;color:#b8c7dc;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+main{max-width:1240px;margin:0 auto;padding:12px 28px 34px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:18px}
+.viewer-card,.control-card{background:linear-gradient(180deg,#131d2d,#0e1624);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 70px #0005}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #243147}.viewer-head strong{font-size:13px}.live{display:flex;align-items:center;gap:7px;color:#9eb0c8;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
+#stage{height:590px;position:relative;background:radial-gradient(ellipse at 50% 48%,#25364a 0%,#111c2b 45%,#0b1320 100%);overflow:hidden}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(4,8,15,.45) 100%)}
+#three{width:100%;height:100%;display:block;position:absolute;inset:0}
+.hud{position:absolute;z-index:2;left:16px;top:15px;display:flex;flex-direction:column;gap:6px;pointer-events:none}.hud span{font-size:10px;color:#9aacc3;letter-spacing:.12em;text-transform:uppercase}.hud b{font-size:13px;color:#e9f1ff}
+#explosion-word{position:absolute;z-index:4;left:50%;top:35%;transform:translate(-50%,-50%) scale(.4) rotate(-12deg);font-weight:1000;font-size:clamp(40px,8vw,88px);color:#fff4c7;-webkit-text-stroke:3px #f04c2c;text-shadow:5px 7px 0 #a91e25,0 0 35px #ff7b24;opacity:0;pointer-events:none}
+#stage.exploded #explosion-word{animation:pow .85s cubic-bezier(.15,.8,.2,1) forwards}
+@keyframes pow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-25deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(.95) rotate(-5deg)}100%{opacity:0;transform:translate(-50%,-65%) scale(1.1) rotate(4deg)}}
+.viewer-foot{padding:11px 17px;display:flex;justify-content:space-between;gap:10px;color:#8fa0b8;font-size:11px;border-top:1px solid #243147}
+.control-card{padding:20px}.eyebrow{font-size:10px;color:#8295b0;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.control-card h2{font-size:18px;margin:5px 0 17px;letter-spacing:-.4px}
+.field-label{display:flex;justify-content:space-between;align-items:center;color:#c4d0e1;font-size:12px;margin:16px 0 8px}.field-label small{color:#7f91aa}
+select{width:100%;background:#0a1220;border:1px solid #34445b;border-radius:10px;color:#edf4ff;padding:12px 13px;font:inherit;outline:none}
+.temp-row{display:flex;align-items:flex-end;justify-content:space-between;margin:22px 0 8px}.temp{font-size:48px;line-height:1;font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums}.unit{font-size:17px;color:#aab8cb;margin-left:4px}.state{font-size:11px;color:#8ea0b8;text-align:right;padding-bottom:5px}
+input[type=range]{width:100%;accent-color:#ff653f;cursor:pointer;margin:12px 0 5px}
+.range-ends{display:flex;justify-content:space-between;color:#7f91aa;font-size:10px}
+.meter{height:7px;background:#263247;border-radius:9px;overflow:hidden;margin:17px 0 8px}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#f6b94b,#ff603b,#ff2b25);border-radius:9px;transition:width .15s}
+.status{padding:11px 12px;border-radius:10px;background:#0a1422;border:1px solid #26364c;color:#aab9cd;font-size:12px;margin:14px 0 17px;min-height:44px}.status strong{color:#f3f6fc}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:10px;padding:12px 10px;font-weight:700;font-size:12px;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.primary{background:linear-gradient(135deg,#ff7848,#e43b2d);color:white;box-shadow:0 8px 22px #f04b3030}.secondary{background:#202d40;color:#d5e0ef;border:1px solid #34445b}
+.note{color:#778aa4;font-size:10px;margin-top:17px;line-height:1.55}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:15px;color:#90a2ba;font-size:10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#f4bd49}.legend span:nth-child(2) i{background:#ff633d}.legend span:nth-child(3) i{background:#ff2d24}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px 14px 25px}header{padding:20px 15px 12px}#stage{height:480px}.control-card{order:-1}}@media(max-width:480px){#stage{height:400px}.tag{display:none}.temp{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brand-mark">⚡</div><div><h1>PHONE HEAT LAB</h1><div class="sub">Interactive 3D thermal stress experiment</div></div></div>
+ <div class="tag">HTML5 · WebGL · 3D</div>
+</header>
+<main>
+ <section class="viewer-card">
+  <div class="viewer-head"><strong>3D DEVICE SIMULATION</strong><div class="live"><i class="dot"></i> LIVE RENDER</div></div>
+  <div id="stage"><canvas id="three"></canvas><div class="hud"><span>Selected device</span><b id="device-hud">Xiaomi Redmi 13C</b></div><div id="explosion-word">KABOOM!</div></div>
+  <div class="viewer-foot"><span>Drag to rotate · Scroll to zoom</span><span id="view-state">THERMAL VIEW: NORMAL</span></div>
+ </section>
+ <aside class="control-card">
+  <div class="eyebrow">Experiment controls</div><h2>Processor temperature</h2>
+  <div class="field-label"><label for="device">Smartphone model</label><small>3D model library</small></div>
+  <select id="device">
+   <option value="redmi13c">Xiaomi Redmi 13C · Black</option>
+   <option value="iphone17pro">iPhone 17 Pro</option>
+   <option value="oneplus12">OnePlus 12</option>
+   <option value="s26ultra">Samsung Galaxy S26 Ultra</option>
+   <option value="zfold8">Samsung Galaxy Z Fold8</option>
+  </select>
+  <div class="temp-row"><div><div class="eyebrow">CPU temperature</div><div><span class="temp" id="temp-value">25</span><span class="unit">°C</span></div></div><div class="state" id="state-label">NORMAL<br>Operating range</div></div>
+  <input id="temperature" type="range" min="20" max="120" value="25" step="1" aria-label="Processor temperature">
+  <div class="range-ends"><span>20 °C · COOL</span><span>120 °C · CRITICAL</span></div>
+  <div class="meter"><div class="meter-fill" id="meter-fill"></div></div>
+  <div class="status" id="status"><strong>System stable.</strong> The device is operating at a normal temperature.</div>
+  <div class="actions"><button class="btn primary" id="heat-btn">⚡ Run heat test</button><button class="btn secondary" id="reset-btn">↺ Reset experiment</button></div>
+  <div class="legend"><span><i></i>Warm</span><span><i></i>Hot</span><span><i></i>Critical</span></div>
+  <p class="note">This is a playful visual simulation, not a real thermal or safety measurement. The explosion is a cartoon effect and does not represent actual phone behavior. Use the model selector to switch between the included 3D smartphone assets.</p>
+ </aside>
+</main>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const canvas=document.querySelector('#three'), stage=document.querySelector('#stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,stage.clientWidth/stage.clientHeight,.01,100);
+camera.position.set(0,0,5);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=1.5;controls.maxDistance=9;
+scene.add(new THREE.HemisphereLight(0xc7dcff,0x1b2230,2.0));
+const key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x6daaff,1.4);rim.position.set(-4,1,-3);scene.add(rim);
+const heatLight=new THREE.PointLight(0xff3b16,0,4);heatLight.position.set(0,0,0);scene.add(heatLight);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.MeshBasicMaterial({color:0x1b2b3e,transparent:true,opacity:.55}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.3;floor.scale.set(1.2,.6,1);scene.add(floor);
+let deviceRoot=null, explosionObjects=[], lid=null, currentTemp=25, exploded=false, animationId=0;
+const loader=new GLTFLoader();
+const models={redmi13c:'Xiaomi Redmi 13C',iphone17pro:'iPhone 17 Pro',oneplus12:'OnePlus 12',s26ultra:'Samsung Galaxy S26 Ultra',zfold8:'Samsung Galaxy Z Fold8'};
+function clearExplosion(){for(const o of explosionObjects){scene.remove(o);o.geometry?.dispose();}explosionObjects=[];if(lid){scene.remove(lid);lid=null;}exploded=false;stage.classList.remove('exploded');}
+function disposeRoot(){if(deviceRoot){scene.remove(deviceRoot);deviceRoot.traverse(o=>{if(o.geometry)o.geometry.dispose();});deviceRoot=null;}}
+function fitModel(root){
+ const box=new THREE.Box3().setFromObject(root), size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
+ const maxDim=Math.max(size.x,size.y,size.z)||1;root.scale.setScalar(2.35/maxDim);
+ root.position.sub(center.multiplyScalar(root.scale.x));
+ // Turn the model to present its rear panel toward the initial camera.
+ root.rotation.y=0;
+ camera.position.set(0,0,Math.max(3.4,2.35*(size.z/Math.max(size.x,size.y,size.z))+2.5));
+ controls.target.set(0,0,0);controls.update();
+}
+function loadModel(key){
+ clearExplosion();disposeRoot();
+ document.querySelector('#device-hud').textContent=models[key];
+ loader.load(`./models/${key}/scene.gltf`,g=>{
+   deviceRoot=g.scene;fitModel(deviceRoot);
+   deviceRoot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}}});
+   scene.add(deviceRoot);updateHeat(currentTemp);
+ },undefined,e=>{console.error(e);document.querySelector('#status').innerHTML='<strong>Model could not load.</strong> Check that the site is hosted and the model files are present.';});
+}
+function makeDebris(){
+ const mats=[0x303b4d,0x59677a,0xd84b32,0xe6a34c,0x171d28,0x8d9caf].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.55,roughness:.35}));
+ for(let i=0;i<17;i++){
+   const geo=i%3===0?new THREE.BoxGeometry(.18+Math.random()*.16,.08+Math.random()*.12,.12):new THREE.CylinderGeometry(.035,.05,.18,8);
+   const m=new THREE.Mesh(geo,mats[i%mats.length]);m.position.set((Math.random()-.5)*.55,(Math.random()-.5)*.7,(Math.random()-.5)*.35);
+   m.userData={v:new THREE.Vector3((Math.random()-.5)*.11,(Math.random()*.15+.04),(Math.random()-.5)*.09),r:new THREE.Vector3(Math.random()*.18,Math.random()*.18,Math.random()*.18),spin:new THREE.Vector3((Math.random()-.5)*.2,(Math.random()-.5)*.2,(Math.random()-.5)*.2)};
+   scene.add(m);explosionObjects.push(m);
+ }
+ const lidGeo=new THREE.BoxGeometry(1.12,2.15,.055);
+ const lidMat=new THREE.MeshStandardMaterial({color:0x202a39,metalness:.7,roughness:.28,emissive:0x7e1e0d,emissiveIntensity:.8});
+ lid=new THREE.Mesh(lidGeo,lidMat);lid.position.set(0,.05,.36);lid.userData={v:new THREE.Vector3(-.025,.13,.04),r:new THREE.Vector3(.12,.1,.08)};scene.add(lid);
+}
+function triggerExplosion(){
+ if(exploded)return;exploded=true;makeDebris();stage.classList.remove('exploded');void stage.offsetWidth;stage.classList.add('exploded');
+ document.querySelector('#view-state').textContent='THERMAL VIEW: EXPLOSION';
+ document.querySelector('#status').innerHTML='<strong>CRITICAL FAILURE!</strong> Cartoon explosion triggered at 120 °C. Components are bouncing around the scene!';
+}
+function updateHeat(t){
+ currentTemp=t;document.querySelector('#temp-value').textContent=t;
+ const p=(t-20)/100;heatLight.intensity=p*p*5.5;heatLight.color.setHSL(.035,.98,.5);
+ heatLight.distance=2.5+p*2.8;
+ renderer.toneMappingExposure=1.1+p*.22;
+ document.documentElement.style.setProperty('--glow',`rgba(255,65,25,${p*.3})`);
+ const fill=document.querySelector('#meter-fill');fill.style.width=(p*100)+'%';
+ let label='NORMAL',desc='Operating range',msg='The device is operating at a normal temperature.';
+ if(t>=100){label='CRITICAL';desc='Extreme heat';msg='Extreme heat detected. Internal components are glowing intensely!';}
+ else if(t>=75){label='VERY HOT';desc='High temperature';msg='The processor is overheating. A strong orange-red glow is building up.';}
+ else if(t>=50){label='WARM';desc='Temperature rising';msg='The phone is warming up. A faint red glow is visible through the back cover.';}
+ document.querySelector('#state-label').innerHTML=label+'<br>'+desc;
+ if(t<120){document.querySelector('#status').innerHTML='<strong>'+label+'.</strong> '+msg;document.querySelector('#view-state').textContent='THERMAL VIEW: '+label;}
+ if(t>=120)triggerExplosion();
+ else if(exploded){clearExplosion();document.querySelector('#view-state').textContent='THERMAL VIEW: CRITICAL';}
+}
+document.querySelector('#temperature').addEventListener('input',e=>updateHeat(+e.target.value));
+document.querySelector('#device').addEventListener('change',e=>loadModel(e.target.value));
+document.querySelector('#reset-btn').addEventListener('click',()=>{document.querySelector('#temperature').value=25;updateHeat(25);clearExplosion();});
+document.querySelector('#heat-btn').addEventListener('click',()=>{
+ if(animationId)cancelAnimationFrame(animationId);
+ const start=performance.now(),from=currentTemp,duration=Math.max(900,(120-from)*75);
+ function run(now){const p=Math.min(1,(now-start)/duration);const t=Math.round(from+(120-from)*p);document.querySelector('#temperature').value=t;updateHeat(t);if(p<1)animationId=requestAnimationFrame(run);}
+ animationId=requestAnimationFrame(run);
+});
+loadModel('redmi13c');
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ controls.update();
+ if(deviceRoot&&!exploded){deviceRoot.rotation.y+=Math.sin(clock.elapsedTime*.35)*.0008;deviceRoot.position.y=Math.sin(clock.elapsedTime*1.1)*.025;}
+ if(exploded){
+   for(const o of explosionObjects){const d=o.userData;o.position.addScaledVector(d.v,dt*7);d.v.y-=dt*.32;o.rotation.x+=d.spin.x;o.rotation.y+=d.spin.y;o.rotation.z+=d.spin.z;
+    if(o.position.y< -1.35){o.position.y=-1.35;d.v.y=Math.abs(d.v.y)*.72;d.v.x*=.92;d.v.z*=.92;}
+    if(Math.abs(o.position.x)>2.4){o.position.x=Math.sign(o.position.x)*2.4;d.v.x*=-.8;}
+    if(Math.abs(o.position.z)>1.4){o.position.z=Math.sign(o.position.z)*1.4;d.v.z*=-.8;}
+   }
+   if(lid){lid.position.addScaledVector(lid.userData.v,dt*7);lid.userData.v.y-=dt*.3;lid.rotation.x+=.04;lid.rotation.z+=.035;if(lid.position.y< -1.2){lid.position.y=-1.2;lid.userData.v.y=Math.abs(lid.userData.v.y)*.75;}}
+ }
+ renderer.render(scene,camera);
+}
+animate();
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(stage);
+</script>
+</body></html>
