@@ -1,0 +1,716 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 3504,
+      "max": [
+        0.1870352178812027,
+        0.38525038957595825,
+        0.018317239359021187
+      ],
+      "min": [
+        -0.17654143273830414,
+        -0.3494834303855896,
+        -0.018303867429494858
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 42048,
+      "componentType": 5126,
+      "count": 3504,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 3504,
+      "max": [
+        0.7954123616218567,
+        0.7474212050437927
+      ],
+      "min": [
+        0.0007172351470217109,
+        0.0007172399200499058
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 11109,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 84096,
+      "componentType": 5126,
+      "count": 388,
+      "max": [
+        0.12427940964698792,
+        0.37358081340789795,
+        0.017976772040128708
+      ],
+      "min": [
+        -0.0015815821243450046,
+        0.21975554525852203,
+        -0.01762605831027031
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 88752,
+      "componentType": 5126,
+      "count": 388,
+      "max": [
+        0.5703124403953552,
+        0.5703279972076416,
+        1.0
+      ],
+      "min": [
+        -0.5703250169754028,
+        -0.570290744304657,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 28032,
+      "componentType": 5126,
+      "count": 388,
+      "max": [
+        0.28050243854522705,
+        0.6030387878417969
+      ],
+      "min": [
+        0.23451337218284607,
+        0.5346442461013794
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 44436,
+      "componentType": 5125,
+      "count": 1920,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 93408,
+      "componentType": 5126,
+      "count": 818,
+      "max": [
+        0.18012367188930511,
+        0.38111919164657593,
+        0.01831723377108574
+      ],
+      "min": [
+        -0.17241020500659943,
+        -0.3453521430492401,
+        -0.018303867429494858
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 103224,
+      "componentType": 5126,
+      "count": 818,
+      "max": [
+        1.0,
+        1.0,
+        0.9580777883529663
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 31136,
+      "componentType": 5126,
+      "count": 818,
+      "max": [
+        0.40038761496543884,
+        0.6503214836120605
+      ],
+      "min": [
+        0.0,
+        0.0
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 52116,
+      "componentType": 5125,
+      "count": 2652,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 113040,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        0.15905962884426117,
+        0.3760069012641907,
+        0.018317239359021187
+      ],
+      "min": [
+        -0.004007668234407902,
+        0.19372013211250305,
+        -0.018303867429494858
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 114960,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        3.206566390190346e-08,
+        0.0,
+        1.0
+      ],
+      "min": [
+        -3.7688099752131166e-08,
+        -4.5088825118000386e-07,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 37680,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        0.2933739125728607,
+        0.5827355980873108
+      ],
+      "min": [
+        0.07141943275928497,
+        0.1073903739452362
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 62724,
+      "componentType": 5125,
+      "count": 450,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 116880,
+      "componentType": 5126,
+      "count": 45,
+      "max": [
+        0.17223598062992096,
+        0.3681424856185913,
+        0.018317239359021187
+      ],
+      "min": [
+        -0.16452248394489288,
+        -0.3323690891265869,
+        0.01831723377108574
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 117420,
+      "componentType": 5126,
+      "count": 45,
+      "max": [
+        1.007473656500224e-06,
+        9.404849947713956e-07,
+        1.0
+      ],
+      "min": [
+        -8.412429792770126e-07,
+        -1.0353468082868744e-09,
+        1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 38960,
+      "componentType": 5126,
+      "count": 45,
+      "max": [
+        0.9043897986412048,
+        0.9726765155792236
+      ],
+      "min": [
+        0.10902202129364014,
+        0.03962242603302002
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 64524,
+      "componentType": 5125,
+      "count": 129,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 117960,
+      "componentType": 5126,
+      "count": 4,
+      "max": [
+        0.1374395191669464,
+        -0.21126408874988556,
+        -0.01374417170882225
+      ],
+      "min": [
+        0.11698396503925323,
+        -0.2791723310947418,
+        -0.013744174502789974
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 118008,
+      "componentType": 5126,
+      "count": 4,
+      "max": [
+        0.0,
+        -4.114327012416652e-08,
+        -1.0
+      ],
+      "min": [
+        0.0,
+        -4.114327012416652e-08,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 39320,
+      "componentType": 5126,
+      "count": 4,
+      "max": [
+        1.0004119873046875,
+        1.0002135038375854
+      ],
+      "min": [
+        0.00023004306422080845,
+        0.38150033354759216
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 65040,
+      "componentType": 5125,
+      "count": 6,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Flicker Abyss (https://sketchfab.com/sleeplessowl)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/xiaomi-redmi-13c-bb73c54e1309467ea371c773442ae042",
+      "title": "Xiaomi Redmi 13c"
+    },
+    "generator": "Sketchfab-16.93.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 65064,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 39352,
+      "byteOffset": 65064,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 118056,
+      "byteOffset": 104416,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 222472,
+      "uri": "scene.bin"
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_specular"
+  ],
+  "images": [
+    {
+      "uri": "textures/screen_baseColor.png"
+    },
+    {
+      "uri": "textures/redmi_text_baseColor.png"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "plast_matte",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0247461,
+          0.0247461,
+          0.0247461,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9953704286070577
+      }
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 1.0
+        }
+      },
+      "name": "cam_glass",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.018659319642734772,
+          0.018659319642734772,
+          0.018659319642734772,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "plast_sheen",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0172252,
+          0.0172252,
+          0.0172252,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.0054470865151932365
+      }
+    },
+    {
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "glass",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8,
+          0.8,
+          0.8,
+          0.2
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "name": "screen",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.0
+      }
+    },
+    {
+      "alphaMode": "MASK",
+      "doubleSided": true,
+      "name": "redmi_text",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.236191196011264
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Xiaomi Redmi 13c_plast_matte_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Xiaomi Redmi 13c_cam_glass_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 4,
+            "TEXCOORD_0": 6
+          },
+          "indices": 7,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Xiaomi Redmi 13c_plast_sheen_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 9,
+            "POSITION": 8,
+            "TEXCOORD_0": 10
+          },
+          "indices": 11,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Xiaomi Redmi 13c_glass_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 13,
+            "POSITION": 12,
+            "TEXCOORD_0": 14
+          },
+          "indices": 15,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Xiaomi Redmi 13c_screen_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 17,
+            "POSITION": 16,
+            "TEXCOORD_0": 18
+          },
+          "indices": 19,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Xiaomi Redmi 13c_redmi_text_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 21,
+            "POSITION": 20,
+            "TEXCOORD_0": 22
+          },
+          "indices": 23,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999776482582,
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "2eb0b88436b446dda75ffc64d00846b6.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matrix": [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.8212996916465727e-05,
+        -99.99999999999602,
+        0.0,
+        0.0,
+        99.99999999999602,
+        -2.8212996916465727e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Xiaomi Redmi 13c"
+    },
+    {
+      "mesh": 0,
+      "name": "Xiaomi Redmi 13c_plast_matte_0"
+    },
+    {
+      "mesh": 1,
+      "name": "Xiaomi Redmi 13c_cam_glass_0"
+    },
+    {
+      "mesh": 2,
+      "name": "Xiaomi Redmi 13c_plast_sheen_0"
+    },
+    {
+      "mesh": 3,
+      "name": "Xiaomi Redmi 13c_glass_0"
+    },
+    {
+      "mesh": 4,
+      "name": "Xiaomi Redmi 13c_screen_0"
+    },
+    {
+      "mesh": 5,
+      "name": "Xiaomi Redmi 13c_redmi_text_0"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    }
+  ]
+}

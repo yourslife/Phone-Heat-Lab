@@ -1,0 +1,11 @@
+Model Information:
+* title:	Xiaomi Redmi 13c
+* source:	https://sketchfab.com/3d-models/xiaomi-redmi-13c-bb73c54e1309467ea371c773442ae042
+* author:	Flicker Abyss (https://sketchfab.com/sleeplessowl)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Xiaomi Redmi 13c" (https://sketchfab.com/3d-models/xiaomi-redmi-13c-bb73c54e1309467ea371c773442ae042) by Flicker Abyss (https://sketchfab.com/sleeplessowl) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
